@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alarm Brain - Control Room</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+</head>
+<body>
+  <div class="dash">
+    <div class="topbar">
+      <span class="live-dot offline" id="live-dot"></span>
+      <span class="topbar-title">Alarm Brain - Control Room</span>
+      <span class="topbar-time" id="clock">--:--:--</span>
+    </div>
+
+    <div class="main">
+      <div class="left">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">CRITICAL</div>
+            <div class="stat-val danger" id="crit-count">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">WARNING</div>
+            <div class="stat-val warning" id="warn-count">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">SUPPRESSED</div>
+            <div class="stat-val muted" id="supp-count">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">ACKNOWLEDGED</div>
+            <div class="stat-val success" id="ack-count">0</div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <span class="filter-label">Filter:</span>
+          <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
+          <button class="filter-btn" onclick="setFilter(this,'critical')">Critical</button>
+          <button class="filter-btn" onclick="setFilter(this,'warning')">Warning</button>
+          <button class="filter-btn" onclick="setFilter(this,'acked')">Acknowledged</button>
+          <span class="filter-label" id="sync-status">Active: 0</span>
+        </div>
+
+        <div class="alarm-list" id="alarm-list">
+          <div class="empty-state" id="empty-state">
+            <i class="ti ti-wifi-off"></i>
+            <p>Waiting for backend alarms...</p>
+            <p class="empty-sub">Send events to <code>POST /events</code></p>
+          </div>
+        </div>
+
+        <div class="supp-note" id="supp-note" style="display:none">
+          <i class="ti ti-eye-off"></i>
+          <span id="supp-text">0 alarms suppressed by backend policy</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div>
+          <div class="section-lbl">ZONE STATUS</div>
+          <div class="zone-grid" id="zone-grid">
+            <div class="zone">
+              <div class="zone-name muted">Zone A</div>
+              <div class="zone-count">clear</div>
+            </div>
+            <div class="zone">
+              <div class="zone-name muted">Zone B</div>
+              <div class="zone-count">clear</div>
+            </div>
+            <div class="zone">
+              <div class="zone-name muted">Zone C</div>
+              <div class="zone-count">clear</div>
+            </div>
+            <div class="zone">
+              <div class="zone-name muted">Zone D</div>
+              <div class="zone-count">clear</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-wrap">
+          <div class="section-lbl">RECENT LOG</div>
+          <div id="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
